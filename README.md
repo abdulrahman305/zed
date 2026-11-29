@@ -1,7 +1,63 @@
-# Zed
+> [!IMPORTANT]
+> Remove this line to confirm you've reviewed this PR before submitting.
+
+# Delta
 
 [![Zed](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/zed-industries/zed/main/assets/badge/v0.json)](https://zed.dev)
 [![CI](https://github.com/zed-industries/zed/actions/workflows/run_tests.yml/badge.svg)](https://github.com/zed-industries/zed/actions/workflows/run_tests.yml)
+
+Delta is a customized build of [Zed](https://github.com/zed-industries/zed), Zed's AI
+coding environment. It keeps Zed's editor, agent panel and language-server
+integration, and adds the QENEX seat binding described below.
+
+This repository is a fork of `zed-industries/zed`. Upstream commits are merged in
+regularly, so the delta between this fork and upstream stays small and reviewable.
+
+---
+
+### Delta vs. Zed
+
+| Area | Delta |
+| --- | --- |
+| Application name | `Delta` (`paths::APP_NAME`) |
+| Executable | `delta.exe` (Windows), `delta` (macOS, Linux) |
+| User data | `%LOCALAPPDATA%\Delta`, `%APPDATA%\Delta` (Windows), `~/.config/delta` (Linux) |
+| Logs | `Delta.log` |
+| Windows app ID | `Delta-Editor-Stable` |
+| Extra features | QENEX seat binding (see `docs/qenex-seat-binding.md`) |
+
+The application name and the executable name are tied together: `crates/zed/src/main.rs`
+asserts that `paths::APP_NAME_LOWERCASE` matches `CARGO_BIN_NAME`, so renaming one
+requires renaming the other.
+
+### Building Delta from source
+
+Requirements are the same as upstream Zed's (see
+[Building Zed for Windows](./docs/src/development/windows.md)): a Rust toolchain
+(`rust-toolchain.toml` pins it), Visual Studio 2022 build tools with the Windows SDK,
+and CMake.
+
+```sh
+# Release build of the editor and the CLI.
+cargo build --release --package zed --package cli
+
+# Run it.
+./target/release/delta.exe
+```
+
+`script/build-delta.ps1` wraps the same build and assembles a distributable
+directory (`target/delta-<version>-windows-x64/`) containing `delta.exe` and the
+CLI under `bin/delta.exe`.
+
+### QENEX seat binding
+
+When `QENEX_SEAT` and `QENEX_SEAT_WORKSPACE` are set, Delta keeps all of its
+writable state inside that seat's workspace instead of the user's global
+directories. See [docs/qenex-seat-binding.md](./docs/qenex-seat-binding.md).
+
+---
+
+## Upstream Zed
 
 Welcome to Zed, a high-performance, multiplayer code editor from the creators of [Atom](https://github.com/atom/atom) and [Tree-sitter](https://github.com/tree-sitter/tree-sitter).
 
